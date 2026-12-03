@@ -3,7 +3,7 @@ export const portfolioData = {
     siteTitle: 'Home — Athulya T',
     headerLogo: '/assets/images/logo-header.png',
     footerLogo: '/assets/images/logo-footer.png',
-    mobileMenuLogo: '/assets/images/geosm-logo.png',
+    mobileMenuLogo: '/assets/images/logo-header.png',
     heroTitle: 'Web Developer',
     heroName: 'ATHULYA T',
     heroBio:
