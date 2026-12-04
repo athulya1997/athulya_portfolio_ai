@@ -291,10 +291,13 @@ main,
 
 .split-text {
   display: block;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .split-word-mask {
   display: inline-block;
+  max-width: 100%;
   overflow: hidden;
   vertical-align: top;
 }
@@ -782,6 +785,7 @@ main,
   display: flex;
   flex-direction: column;
   gap: 24px;
+  overflow-y: auto;
   box-shadow: -20px 0 60px rgba(0, 0, 0, 0.55);
 }
 
@@ -894,11 +898,12 @@ main,
 .hero-display-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.65rem, 7.6vw, 6.2rem);
+  font-size: clamp(1.85rem, 7.6vw, 6.2rem);
   font-weight: 800;
-  line-height: 0.96;
+  line-height: 1.02;
   letter-spacing: -0.03em;
   text-transform: uppercase;
+  overflow-wrap: break-word;
 }
 
 .hero-asymmetric-grid {
@@ -909,6 +914,7 @@ main,
 }
 
 .hero-intro-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -1038,6 +1044,7 @@ main,
 
 /* Hero Avatar Stage */
 .hero-visual-col {
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1288,6 +1295,7 @@ main,
 }
 
 .intro-bento-card {
+  min-width: 0;
   border-radius: var(--radius-xl);
   padding: 26px;
   background: var(--bg-glass);
@@ -1437,6 +1445,11 @@ main,
   flex-shrink: 0;
 }
 
+.intro-contact-list a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .intro-contact-list a:hover {
   color: var(--accent-cyan);
 }
@@ -1491,6 +1504,7 @@ main,
 }
 
 .about-left-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -1556,6 +1570,7 @@ main,
 }
 
 .about-right-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 26px;
@@ -2436,6 +2451,7 @@ main,
 }
 
 .contact-left-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -2500,6 +2516,7 @@ main,
 }
 
 .contact-right-col {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2574,6 +2591,11 @@ main,
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.contact-info-list a {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .contact-info-list a:hover {
@@ -2888,6 +2910,7 @@ main,
 
   .hero-visual-col {
     order: -1;
+    margin-bottom: 12px;
   }
 
   .timeline-spine {
@@ -2925,16 +2948,105 @@ main,
 
 @media (max-width: 680px) {
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
   }
 
   .site-header {
+    top: 10px;
     padding: 0 12px;
+    margin-top: 10px;
+  }
+
+  .header-floating-bar {
+    padding: 8px 12px 8px 16px;
+    gap: 10px;
   }
 
   .hero-section {
-    padding: 34px 0 32px;
+    padding: 24px 0 32px;
     min-height: auto;
+  }
+
+  .hero-container {
+    gap: 26px;
+  }
+
+  .hero-display-title {
+    font-size: clamp(1.75rem, 8.2vw, 2.85rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-code-tag {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+
+  .hero-avatar-stage {
+    width: min(300px, 76vw);
+  }
+
+  .hero-name-badge {
+    font-size: 18px;
+  }
+
+  .hero-bio-lead {
+    font-size: 1rem;
+  }
+
+  .hero-actions-row,
+  .about-actions-row {
+    gap: 10px;
+  }
+
+  .hero-actions-row > *,
+  .about-actions-row > * {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .about-section,
+  .skills-section,
+  .experience-section,
+  .works-section,
+  .freelance-section,
+  .clients-section,
+  .contact-section {
+    padding: 56px 0;
+  }
+
+  .section-header-center {
+    margin-bottom: 36px;
+  }
+
+  .section-header-split {
+    margin-bottom: 32px;
+    gap: 16px;
+  }
+
+  .about-bio-card {
+    padding: 22px 18px;
+  }
+
+  .about-stack-chip {
+    max-width: calc(100% - 16px);
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    font-size: 10.5px;
+    padding: 7px 12px;
+  }
+
+  .follow-bar-glass {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: var(--radius-lg);
+    padding: 14px 16px;
+    gap: 10px;
+  }
+
+  .follow-divider {
+    display: none;
   }
 
   .hero-stats-grid,
@@ -2949,9 +3061,63 @@ main,
     grid-template-columns: 1fr;
   }
 
+  .intro-bento-card {
+    padding: 20px;
+  }
+
+  .intro-contact-list li,
+  .contact-info-list li {
+    font-size: 13.5px;
+  }
+
+  .bento-service-pill {
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
   .intro-visual-card {
     grid-column: span 1;
     flex-direction: column;
+  }
+
+  .skill-dashboard-card {
+    padding: 22px 18px;
+    gap: 16px;
+  }
+
+  .skill-ring-wrap {
+    width: 92px;
+    height: 92px;
+  }
+
+  .skill-ring-icon {
+    width: 46px;
+    height: 46px;
+    padding: 8px;
+  }
+
+  .timeline-spine {
+    left: 18px;
+  }
+
+  .timeline-node {
+    left: 18px;
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .timeline-item.is-left,
+  .timeline-item.is-right {
+    padding-left: 50px;
+  }
+
+  .timeline-card {
+    padding: 20px 18px;
+  }
+
+  .exp-card-title {
+    font-size: 17px;
   }
 
   .work-bento-slot:nth-child(n) {
@@ -2961,11 +3127,74 @@ main,
   .work-preview-viewport,
   .work-bento-slot:nth-child(6n + 1) .work-preview-viewport,
   .work-bento-slot:nth-child(6n + 4) .work-preview-viewport {
-    height: 250px;
+    height: 230px;
+  }
+
+  .work-hover-content {
+    padding: 18px;
+  }
+
+  .work-card-title {
+    font-size: 18px;
+  }
+
+  .marquee-fade-left,
+  .marquee-fade-right {
+    width: 40px;
+  }
+
+  .showcase-hover-bar {
+    opacity: 1;
+    transform: translateY(0);
   }
 
   .clients-glass-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .client-logo-well {
+    height: 96px;
+    padding: 12px;
+  }
+
+  .contact-glass-shell {
+    padding: 26px 18px;
+    border-radius: 22px;
+  }
+
+  .contact-orbital-frame {
+    width: 190px;
+    height: 190px;
+  }
+
+  .contact-details-card {
+    padding: 18px 16px;
+  }
+
+  .footer-top-row,
+  .footer-bottom-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-links {
+    gap: 14px 20px;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .cv-exp-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 
   .hero-float-chip {
@@ -2987,6 +3216,13 @@ main,
 
   .footer-logo img {
     height: 56px;
+  }
+}
+
+@media (hover: none) {
+  .showcase-hover-bar {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

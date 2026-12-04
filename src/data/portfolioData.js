@@ -4,7 +4,7 @@ export const portfolioData = {
     headerLogo: '/assets/images/logo-header.png',
     footerLogo: '/assets/images/logo-footer.png',
     mobileMenuLogo: '/assets/images/logo-header.png',
-    heroTitle: 'WEBSITE DEVELOPER',
+    heroTitle: 'Web Developer',
     heroName: 'ATHULYA T',
     heroBio:
       'I am a Web Developer who designs, develops, and maintains responsive, user-friendly websites and web applications.',

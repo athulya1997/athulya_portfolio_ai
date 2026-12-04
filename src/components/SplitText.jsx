@@ -36,26 +36,28 @@ export default function SplitText({
       {words.map((word, idx) => {
         const isGradient = gradientLastWord && idx === words.length - 1;
         return (
-          <span key={`${word}-${idx}`} className="split-word-mask">
-            <motion.span
-              className={`split-word ${isGradient ? 'text-gradient' : ''}`.trim()}
-              initial={{ y: '115%', opacity: 0 }}
-              {...(immediate
-                ? { animate: { y: '0%', opacity: 1 } }
-                : {
-                    whileInView: { y: '0%', opacity: 1 },
-                    viewport: { once: true, amount: 0.4 },
-                  })}
-              transition={{
-                duration: 0.65,
-                delay: delay + idx * stagger,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              {word}
-            </motion.span>
-            {idx < words.length - 1 ? '\u00A0' : ''}
-          </span>
+          <React.Fragment key={`${word}-${idx}`}>
+            {idx > 0 && ' '}
+            <span className="split-word-mask">
+              <motion.span
+                className={`split-word ${isGradient ? 'text-gradient' : ''}`.trim()}
+                initial={{ y: '115%', opacity: 0 }}
+                {...(immediate
+                  ? { animate: { y: '0%', opacity: 1 } }
+                  : {
+                      whileInView: { y: '0%', opacity: 1 },
+                      viewport: { once: true, amount: 0.4 },
+                    })}
+                transition={{
+                  duration: 0.65,
+                  delay: delay + idx * stagger,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                {word}
+              </motion.span>
+            </span>
+          </React.Fragment>
         );
       })}
     </Tag>

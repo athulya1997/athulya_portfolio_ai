@@ -72,7 +72,7 @@ export default function App() {
   }, [drawerOpen]);
 
   useEffect(() => {
-    document.title = `${profile.siteTitle} | Website Developer`;
+    document.title = `${profile.siteTitle} | Web Developer`;
   }, [profile.siteTitle]);
 
   return (
