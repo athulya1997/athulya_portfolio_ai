@@ -4,7 +4,7 @@ export const portfolioData = {
     headerLogo: '/assets/images/logo-header.png',
     footerLogo: '/assets/images/logo-footer.png',
     mobileMenuLogo: '/assets/images/logo-header.png',
-    heroTitle: 'Web Developer',
+    heroTitle: 'WEBSITE DEVELOPER',
     heroName: 'ATHULYA T',
     heroBio:
       'I am a Web Developer who designs, develops, and maintains responsive, user-friendly websites and web applications.',
@@ -78,11 +78,11 @@ export const portfolioData = {
   ],
 
   experiences: [
-    { id: 1, period: '2026 - PRESENT', title: 'Wordpress Developer, PHP Developer', organization: 'Stellent Kannur' },
-    { id: 2, period: '2023', title: 'Laravel Developer', organization: 'Thathwaa Communications Pvt. Ltd' },
-    { id: 3, period: '2020-21', title: 'Python Full Stack Development', organization: 'Quest Innovative Solutions' },
-    { id: 4, period: '2019', title: 'MSc. Computer Science', organization: 'Kannur University' },
-    { id: 5, period: '2017', title: 'Bachelor of Computer Application', organization: 'Kannur University' },
+    { id: 1, kind: 'work', period: '2026 - PRESENT', title: 'Wordpress Developer, PHP Developer', organization: 'Stellent Kannur' },
+    { id: 2, kind: 'work', period: '2023', title: 'Laravel Developer', organization: 'Thathwaa Communications Pvt. Ltd' },
+    { id: 3, kind: 'work', period: '2020-21', title: 'Python Full Stack Development', organization: 'Quest Innovative Solutions' },
+    { id: 4, kind: 'education', period: '2019', title: 'MSc. Computer Science', organization: 'Kannur University' },
+    { id: 5, kind: 'education', period: '2017', title: 'Bachelor of Computer Application', organization: 'Kannur University' },
   ],
 
   works: [
@@ -110,16 +110,16 @@ export const portfolioData = {
   ],
 
   freelanceCarousel: [
-    { id: 1, title: 'Freelance Project 1', image: '/assets/images/freelance/carousel-1.png' },
-    { id: 2, title: 'Freelance Project 2', image: '/assets/images/freelance/carousel-2.png' },
-    { id: 3, title: 'Freelance Project 3', image: '/assets/images/freelance/carousel-3.png' },
-    { id: 4, title: 'Freelance Project 4', image: '/assets/images/freelance/carousel-4.png' },
+    { id: 1, title: 'Brainsil', image: '/assets/images/freelance/carousel-1.png' },
+    { id: 2, title: 'Funzup', image: '/assets/images/freelance/carousel-2.png', darkBgWhite: true },
+    { id: 3, title: 'Learnfluence', image: '/assets/images/freelance/carousel-3.png' },
+    { id: 4, title: 'Salesjar', image: '/assets/images/freelance/carousel-4.png' },
   ],
 
   freelanceShowcase: [
-    { id: 1, title: 'Freelance Showcase 1', image: '/assets/images/freelance/showcase-1.png' },
-    { id: 2, title: 'Freelance Showcase 2', image: '/assets/images/freelance/showcase-2.png' },
-    { id: 3, title: 'Freelance Showcase 3', image: '/assets/images/freelance/showcase-1.png' },
+    { id: 1, title: 'Brainsil Pvt Ed Tech', image: '/assets/images/freelance/showcase-1.png' },
+    { id: 2, title: 'Funzup Gaming Cafe', image: '/assets/images/freelance/showcase-2.png' },
+    { id: 3, title: 'Salesjar', image: '/assets/images/freelance/showcase-3.jpg' },
   ],
 
   clients: [

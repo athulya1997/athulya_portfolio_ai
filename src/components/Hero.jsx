@@ -1,139 +1,231 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { gsap, usePrefersReducedMotion } from '../hooks/useScrollEffects';
 import AnimatedCounter from './AnimatedCounter';
+import MagneticButton from './MagneticButton';
+import SplitText from './SplitText';
+import TiltCard from './TiltCard';
 
-export default function Hero({ profile, serviceTags }) {
+const FLOATING_TECH = [
+  { icon: 'fa-brands fa-react', label: 'React', cls: 'ft-react' },
+  { icon: 'fa-brands fa-laravel', label: 'Laravel', cls: 'ft-laravel' },
+  { icon: 'fa-brands fa-wordpress', label: 'WordPress', cls: 'ft-wp' },
+  { icon: 'fa-brands fa-python', label: 'Django', cls: 'ft-python' },
+  { icon: 'fa-brands fa-js', label: 'JS', cls: 'ft-js' },
+];
+
+export default function Hero({ profile, onOpenCv }) {
+  const heroRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const framerReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion || !heroRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.to('.hero-float-chip', {
+        y: -12,
+        duration: 2.8,
+        ease: 'sine.inOut',
+        stagger: { each: 0.35, from: 'random' },
+        repeat: -1,
+        yoyo: true,
+      });
+
+      gsap.to('.hero-avatar-stage', {
+        yPercent: 8,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.current,
+          start: 'top top',
+          end: 'bottom top',
+          scrub: 1,
+        },
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
   return (
-    <section className="hero-section">
-      <div className="container">
-        <div className="hero-grid">
-          <div className="hero-left">
-            <h1>{profile.heroTitle}</h1>
-
-            <div className="zigzag-divider" aria-hidden="true">
-              <svg
-                className="zigzag-divider-line"
-                viewBox="0 0 220 12"
-                preserveAspectRatio="none"
-              >
-                <polyline
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  points="0,10 10,2 20,10 30,2 40,10 50,2 60,10 70,2 80,10 90,2 100,10 110,2 120,10 130,2 140,10 150,2 160,10 170,2 180,10 190,2 200,10 210,2 220,10"
-                />
-              </svg>
-            </div>
-
-            <div className="hero-counters">
-              <div className="counter-block">
-                <div className="counter-num">
-                  <AnimatedCounter value={profile.yearsExperience} />
-                </div>
-                <div className="counter-label">YEARS OF EXPERIENCE</div>
-              </div>
-              <div className="counter-block">
-                <div className="counter-num">
-                  <AnimatedCounter value={profile.projectsDoneValue} />
-                </div>
-                <div className="counter-label">{profile.projectsDoneLabel}</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="hero-center">
-            <div className="hero-avatar-wrap mask-circle-cover">
-              <img src={profile.heroAvatar} alt={profile.heroName} />
-            </div>
-          </div>
-
-          <div className="hero-right">
-            <span className="hero-react-icon" aria-hidden="true">
-              <i className="fa-brands fa-react" />
+    <section className="hero-section" ref={heroRef}>
+      <div className="container hero-container">
+        {/* Top oversized futuristic designation */}
+        <div className="hero-headline-block">
+          <motion.div
+            className="hero-eyebrow-row"
+            initial={framerReduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="hero-code-tag">
+              <code>&lt;dev&gt; {profile.heroName} &lt;/dev&gt;</code>
             </span>
-            <h4 className="hero-name">{profile.heroName}</h4>
-            <h4 className="hero-bio">{profile.heroBio}</h4>
-            <div className="social-circles center">
-              {profile.linkedinUrl && (
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-circle"
-                  aria-label="LinkedIn"
-                >
-                  <i className="fa-brands fa-linkedin" />
-                </a>
-              )}
-              {profile.whatsappUrl && (
-                <a
-                  href={profile.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-circle"
-                  aria-label="Link"
-                >
-                  <i className="fa-solid fa-link" />
-                </a>
-              )}
-              {profile.githubUrl && (
-                <a
-                  href={profile.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-circle"
-                  aria-label="GitHub"
-                >
-                  <i className="fa-brands fa-github" />
-                </a>
-              )}
-            </div>
-          </div>
+          </motion.div>
+
+          <SplitText
+            text={profile.heroTitle}
+            as="h1"
+            className="hero-display-title"
+            delay={0.08}
+            stagger={0.09}
+            gradientLastWord
+            immediate
+          />
         </div>
 
-        <div className="hero-spacer" aria-hidden="true" />
-
-        <div
-          className="hero-banner-card"
-          style={{ backgroundImage: `url('${profile.bannerBg}')` }}
-        >
-          <div className="hero-banner-inner">
-            <div className="service-pills">
-              <span className="service-star-wrap">
-                <span className="service-star-badge" aria-hidden="true">
-                  <i className="fa-solid fa-star-of-life" />
-                </span>
+        {/* Asymmetric two-column hero grid */}
+        <div className="hero-asymmetric-grid">
+          {/* Left: Intro, CTA buttons, Social links, Glass Stats */}
+          <motion.div
+            className="hero-intro-col"
+            initial={framerReduced ? false : { opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="hero-identity-row">
+              <span className="hero-name-badge">{profile.heroName}</span>
+              <span className="hero-location-chip">
+                <i className="fa-solid fa-location-dot" aria-hidden="true" />
+                <span>{profile.location}</span>
               </span>
-              {serviceTags.map((tag) => (
-                <span className="service-pill-wrap" key={tag.label}>
-                  <a href="#projects" className={`service-pill pill-${tag.variant}`}>
-                    {tag.label}
+            </div>
+
+            <p className="hero-bio-lead">{profile.heroBio}</p>
+
+            <div className="hero-actions-row">
+              <MagneticButton as="a" href="#projects" className="btn-primary-glow">
+                <span>Explore My Work</span>
+                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+              </MagneticButton>
+
+              <MagneticButton
+                as="a"
+                href={profile.whatsappUrl || '#contact'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-gradient-border"
+              >
+                <span>Let&apos;s Talk</span>
+                <i className="fa-solid fa-paper-plane" aria-hidden="true" />
+              </MagneticButton>
+
+              <MagneticButton as="button" type="button" onClick={onOpenCv} className="btn-glass-ghost">
+                <i className="fa-solid fa-file-arrow-down" aria-hidden="true" />
+                <span>Download CV</span>
+              </MagneticButton>
+            </div>
+
+            <div className="hero-stats-grid">
+              <TiltCard className="hero-stat-glass" maxTilt={8}>
+                <div className="stat-icon-badge" aria-hidden="true">
+                  <i className="fa-solid fa-terminal" />
+                </div>
+                <div className="stat-content">
+                  <div className="counter-num">
+                    <AnimatedCounter value={profile.yearsExperience} />
+                  </div>
+                  <div className="counter-label">YEARS OF EXPERIENCE</div>
+                </div>
+              </TiltCard>
+
+              <TiltCard className="hero-stat-glass" maxTilt={8}>
+                <div className="stat-icon-badge cyan" aria-hidden="true">
+                  <i className="fa-solid fa-rocket" />
+                </div>
+                <div className="stat-content">
+                  <div className="counter-num">
+                    <AnimatedCounter value={profile.projectsDoneValue} />
+                  </div>
+                  <div className="counter-label">{profile.projectsDoneLabel}</div>
+                </div>
+              </TiltCard>
+            </div>
+
+            <div className="hero-social-strip">
+              <span className="hero-social-label">CONNECT</span>
+              <div className="social-circles">
+                {profile.linkedinUrl && (
+                  <a
+                    href={profile.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-circle"
+                    aria-label="LinkedIn"
+                  >
+                    <i className="fa-brands fa-linkedin" />
                   </a>
-                </span>
+                )}
+                {profile.whatsappUrl && (
+                  <a
+                    href={profile.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-circle"
+                    aria-label="Link"
+                  >
+                    <i className="fa-solid fa-link" />
+                  </a>
+                )}
+                {profile.githubUrl && (
+                  <a
+                    href={profile.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="social-circle"
+                    aria-label="GitHub"
+                  >
+                    <i className="fa-brands fa-github" />
+                  </a>
+                )}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right: Futuristic circular/asymmetrical profile stage + floating tech icons */}
+          <motion.div
+            className="hero-visual-col"
+            initial={framerReduced ? false : { opacity: 0, scale: 0.92 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="hero-avatar-stage">
+              <div className="hero-halo-glow" aria-hidden="true" />
+              <div className="hero-orbit-ring-outer" aria-hidden="true" />
+              <div className="hero-gradient-ring" aria-hidden="true" />
+
+              <div className="hero-avatar-frame">
+                <img src={profile.heroAvatar} alt={profile.heroName} />
+              </div>
+
+              {FLOATING_TECH.map((item) => (
+                <div key={item.label} className={`hero-float-chip ${item.cls}`} aria-hidden="true">
+                  <i className={item.icon} />
+                  <span>{item.label}</span>
+                </div>
               ))}
-            </div>
 
-            <div className="hire-contact-center">
-              <p className="ui-label">*HIRE ME!</p>
-              <ul className="hire-contact-list">
-                <li>{profile.location}</li>
-                <li>
-                  <a href={`mailto:${profile.email}`}>{profile.email}</a>
-                </li>
-                <li>
-                  <a href={`tel:${profile.phone.replace(/\s+/g, '')}`}>{profile.phone}</a>
-                </li>
-              </ul>
+              <div className="hero-code-card glass-panel" aria-hidden="true">
+                <div className="code-dots">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <code>
+                  <span className="tk-kw">const</span> role = <span className="tk-str">&quot;Web Dev&quot;</span>;
+                </code>
+              </div>
             </div>
-
-            <div className="hire-badge-col">
-              <img
-                src={profile.bannerFlowerImage}
-                alt="Featured Project"
-                className="mask-flower"
-              />
-            </div>
-          </div>
+          </motion.div>
         </div>
+
+        {/* Scroll Down Indicator */}
+        <a href="#intro-strip" className="hero-scroll-indicator" aria-label="Scroll down">
+          <span className="scroll-mouse">
+            <span className="scroll-wheel" />
+          </span>
+          <span className="scroll-text">SCROLL TO EXPLORE</span>
+        </a>
       </div>
     </section>
   );

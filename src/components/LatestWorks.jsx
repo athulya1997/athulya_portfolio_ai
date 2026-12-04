@@ -1,62 +1,142 @@
 import React, { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import MagneticButton from './MagneticButton';
+import SplitText from './SplitText';
+import TiltCard from './TiltCard';
+
+const FEATURED_COUNT = 6;
+
+function getBentoSpanClass(idx) {
+  const pattern = idx % 6;
+  if (pattern === 0) return 'bento-span-large';
+  if (pattern === 1 || pattern === 2) return 'bento-span-medium';
+  if (pattern === 3) return 'bento-span-wide';
+  return 'bento-span-standard';
+}
 
 export default function LatestWorks({ works, onSelectWork }) {
-  const [visibleCount, setVisibleCount] = useState(6);
-  const visibleWorks = works.slice(0, visibleCount);
-  const hasMore = visibleWorks.length < works.length;
+  const [showAll, setShowAll] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  const visibleWorks = showAll ? works : works.slice(0, FEATURED_COUNT);
+  const hasMore = works.length > FEATURED_COUNT;
 
   return (
     <section className="works-section" id="projects">
       <div className="container">
-        <h2 className="section-heading">Latest Works</h2>
+        <div className="section-header-split">
+          <div>
+            <div className="section-kicker-row">
+              <span className="kicker-line" aria-hidden="true" />
+              <span className="kicker-text">SELECTED PORTFOLIO</span>
+            </div>
+            <SplitText
+              text="Latest Works"
+              as="h2"
+              className="section-display-heading"
+              gradientLastWord
+            />
+          </div>
 
-        <div className="works-gallery-wrap">
-          <div className="works-masonry">
-            {visibleWorks.map((work) => (
-              <article
-                key={work.id}
-                className="work-item"
+          {hasMore && (
+            <button
+              type="button"
+              className="view-all-link"
+              onClick={() => setShowAll((prev) => !prev)}
+            >
+              <span>{showAll ? 'Show Featured (6)' : `View All Projects (${works.length})`}</span>
+              <i
+                className={`fa-solid ${showAll ? 'fa-arrow-up' : 'fa-arrow-right'}`}
+                aria-hidden="true"
+              />
+            </button>
+          )}
+        </div>
+
+        <div className="works-bento-grid">
+          {visibleWorks.map((work, idx) => (
+            <motion.div
+              key={work.id}
+              className={`work-bento-slot ${getBentoSpanClass(idx)}`}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.6,
+                delay: (idx % 6) * 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <TiltCard
+                as="article"
+                className="work-bento-card glass-panel"
+                maxTilt={5}
+                data-cursor="view"
+                role="button"
+                tabIndex={0}
+                aria-label={`View ${work.title}`}
                 onClick={() =>
                   onSelectWork({
                     img: work.image,
                     title: work.title,
                   })
                 }
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onSelectWork({
+                      img: work.image,
+                      title: work.title,
+                    });
+                  }
+                }}
               >
-                <img src={work.image} alt={work.title} loading="lazy" />
-                <div className="work-overlay">
-                  <h5>{work.title}</h5>
+                {/* Device Mockup Browser Top Chrome */}
+                <div className="work-mockup-chrome" aria-hidden="true">
+                  <div className="chrome-dots">
+                    <span />
+                    <span />
+                    <span />
+                  </div>
+                  <div className="chrome-address">{work.title}</div>
+                  <span className="chrome-index">#{String(idx + 1).padStart(2, '0')}</span>
                 </div>
-              </article>
-            ))}
-          </div>
 
-          {hasMore && (
-            <div className="works-loadmore-wrap">
-              <button
-                type="button"
-                className="btn-loadmore"
-                onClick={() => setVisibleCount((prev) => prev + 6)}
-              >
-                <span>Load More</span>
-                <svg
-                  width="15"
-                  height="15"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <line x1="7" y1="7" x2="17" y2="17" />
-                  <polyline points="17 7 17 17 7 17" />
-                </svg>
-              </button>
-            </div>
-          )}
+                {/* Preview Viewport */}
+                <div className="work-preview-viewport">
+                  <img src={work.image} alt={work.title} loading="lazy" />
+                  <div className="work-gradient-overlay" />
+
+                  <div className="work-hover-content">
+                    <span className="work-tag-chip">Web Project</span>
+                    <h3 className="work-card-title">{work.title}</h3>
+                    <span className="work-view-pill">
+                      <span>View Project</span>
+                      <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+              </TiltCard>
+            </motion.div>
+          ))}
         </div>
+
+        {hasMore && (
+          <div className="works-footer-cta">
+            <MagneticButton
+              as="button"
+              type="button"
+              className="btn-gradient-border"
+              onClick={() => setShowAll((prev) => !prev)}
+            >
+              <span>{showAll ? 'Show Less Projects' : 'View All Projects'}</span>
+              <i
+                className={`fa-solid ${showAll ? 'fa-chevron-up' : 'fa-layer-group'}`}
+                aria-hidden="true"
+              />
+            </MagneticButton>
+          </div>
+        )}
       </div>
     </section>
   );

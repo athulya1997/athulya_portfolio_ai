@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { usePrefersReducedMotion } from '../hooks/useScrollEffects';
 
 export default function AnimatedCounter({ value }) {
   const [display, setDisplay] = useState(value);
   const elRef = useRef(null);
   const animatedRef = useRef(false);
+  const reducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     setDisplay(value);
@@ -12,7 +14,10 @@ export default function AnimatedCounter({ value }) {
 
   useEffect(() => {
     const el = elRef.current;
-    if (!el) return;
+    if (!el || reducedMotion) {
+      setDisplay(value);
+      return undefined;
+    }
 
     const runAnimation = () => {
       if (animatedRef.current) return;
@@ -23,7 +28,7 @@ export default function AnimatedCounter({ value }) {
 
       const target = parseInt(match[1], 10);
       const suffix = match[2] || '';
-      const duration = 1100;
+      const duration = 1200;
       const start = performance.now();
 
       const step = (now) => {
@@ -37,7 +42,7 @@ export default function AnimatedCounter({ value }) {
 
     if (!('IntersectionObserver' in window)) {
       runAnimation();
-      return;
+      return undefined;
     }
 
     const observer = new IntersectionObserver(
@@ -51,7 +56,7 @@ export default function AnimatedCounter({ value }) {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [value]);
+  }, [value, reducedMotion]);
 
   return <span ref={elRef}>{display}</span>;
 }

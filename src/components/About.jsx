@@ -1,108 +1,161 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { gsap, usePrefersReducedMotion } from '../hooks/useScrollEffects';
 import AnimatedCounter from './AnimatedCounter';
+import MagneticButton from './MagneticButton';
+import SplitText from './SplitText';
+import TiltCard from './TiltCard';
 
 export default function About({ profile, onOpenCv }) {
+  const sectionRef = useRef(null);
+  const reducedMotion = usePrefersReducedMotion();
+  const framerReduced = useReducedMotion();
+
+  useEffect(() => {
+    if (reducedMotion || !sectionRef.current) return undefined;
+
+    const ctx = gsap.context(() => {
+      gsap.to('.about-parallax-target', {
+        y: -28,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: 1.1,
+        },
+      });
+
+      gsap.to('.about-float-icon', {
+        y: -10,
+        duration: 2.6,
+        ease: 'sine.inOut',
+        stagger: 0.4,
+        repeat: -1,
+        yoyo: true,
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [reducedMotion]);
+
   return (
-    <section
-      className="about-section"
-      id="about"
-      style={{ backgroundImage: `url('${profile.aboutBg}')` }}
-    >
+    <section className="about-section" id="about" ref={sectionRef}>
       <div className="container">
-        <div className="about-grid">
-          <div className="about-left">
-            <div className="tagline-row">
-              <span className="short-line" />
-              <p className="ui-label tagline-text">{profile.aboutTagline}</p>
-            </div>
+        <div className="about-asymmetric-grid">
+          {/* Left Column: Text, CTA, Counters */}
+          <div className="about-left-col">
+            <motion.div
+              className="section-kicker-row"
+              initial={framerReduced ? false : { opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.5 }}
+            >
+              <span className="kicker-line" aria-hidden="true" />
+              <span className="kicker-text">{profile.aboutTagline}</span>
+            </motion.div>
 
-            <h1 className="about-heading">{profile.aboutTitle}</h1>
+            <SplitText
+              text={profile.aboutTitle}
+              as="h2"
+              className="section-display-heading"
+              gradientLastWord
+            />
 
-            <h4 className="about-desc">
+            <motion.div
+              className="about-bio-card glass-panel"
+              initial={framerReduced ? false : { opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.65, delay: 0.1 }}
+            >
               {profile.aboutParagraphs.map((paragraph, idx) => (
-                <React.Fragment key={idx}>
-                  {idx > 0 && <br />}
+                <p key={idx} className="about-paragraph">
                   {paragraph}
-                </React.Fragment>
+                </p>
               ))}
-            </h4>
+            </motion.div>
 
-            <div className="about-actions">
-              <a
+            <div className="about-actions-row">
+              <MagneticButton
+                as="a"
                 href={profile.whatsappUrl || '#contact'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="wp-btn wp-btn-primary btn-hire"
+                className="btn-primary-glow"
               >
-                Hire Me!
-              </a>
-              <button type="button" onClick={onOpenCv} className="wp-btn btn-cv">
+                <span>Hire Me!</span>
+                <i className="fa-solid fa-bolt" aria-hidden="true" />
+              </MagneticButton>
+
+              <MagneticButton
+                as="button"
+                type="button"
+                onClick={onOpenCv}
+                className="btn-gradient-border"
+              >
                 <span>Download CV</span>
-                <i className="fa-solid fa-arrow-up-right-from-square" style={{ fontSize: 13 }} />
-              </button>
+                <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+              </MagneticButton>
             </div>
 
-            <div className="about-spacer" aria-hidden="true" />
-
-            <div className="about-zigzag-wrap" aria-hidden="true">
-              <svg viewBox="0 0 220 12" preserveAspectRatio="none">
-                <polyline
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  points="0,10 10,2 20,10 30,2 40,10 50,2 60,10 70,2 80,10 90,2 100,10 110,2 120,10 130,2 140,10 150,2 160,10 170,2 180,10 190,2 200,10 210,2 220,10"
-                />
-              </svg>
-            </div>
-
-            <div className="about-stats">
-              <div className="about-stat">
-                <h1>
+            <div className="about-stats-bento">
+              <TiltCard className="about-stat-tile" maxTilt={7}>
+                <div className="about-stat-num">
                   <AnimatedCounter value={profile.yearsExperience} />
-                </h1>
-                <h6>
+                </div>
+                <div className="about-stat-label">
                   YEARS OF
                   <br />
                   EXPERIENCE
-                </h6>
-              </div>
-              <div className="about-stat">
-                <h1>
+                </div>
+              </TiltCard>
+
+              <TiltCard className="about-stat-tile" maxTilt={7}>
+                <div className="about-stat-num">
                   <AnimatedCounter value={profile.clientsCountValue} />
-                </h1>
-                <h6>{profile.clientsCountLabel}</h6>
-              </div>
-              <div className="about-stat">
-                <h1>
+                </div>
+                <div className="about-stat-label">{profile.clientsCountLabel}</div>
+              </TiltCard>
+
+              <TiltCard className="about-stat-tile" maxTilt={7}>
+                <div className="about-stat-num">
                   <AnimatedCounter value={profile.customBuildValue} />
-                </h1>
-                <h6>{profile.customBuildLabel}</h6>
-              </div>
+                </div>
+                <div className="about-stat-label">{profile.customBuildLabel}</div>
+              </TiltCard>
             </div>
           </div>
 
-          <div className="about-right">
-            <div className="about-right-inner">
-              <span className="about-code-badge" aria-hidden="true">
+          {/* Right Column: Parallax Developer Frame + Floating Icons + Follow Bar */}
+          <div className="about-right-col">
+            <div className="about-portrait-stage about-parallax-target">
+              <div className="about-frame-glow" aria-hidden="true" />
+              <div className="about-frame-border">
+                <img src={profile.aboutPortrait} alt={profile.heroName} />
+              </div>
+
+              <div className="about-float-icon af-code" aria-hidden="true">
                 <i className="fa-solid fa-code" />
-              </span>
-              <div className="about-portrait">
-                <img
-                  src={profile.aboutPortrait}
-                  alt={profile.heroName}
-                  className="mask-circle"
-                />
+              </div>
+              <div className="about-float-icon af-php" aria-hidden="true">
+                <i className="fa-brands fa-php" />
+              </div>
+              <div className="about-float-icon af-server" aria-hidden="true">
+                <i className="fa-solid fa-server" />
+              </div>
+
+              <div className="about-stack-chip glass-panel" aria-hidden="true">
+                <span className="pulse-dot" />
+                <span>Core PHP · WordPress · React · Laravel</span>
               </div>
             </div>
 
-            <div className="about-right-spacer" aria-hidden="true" />
-
-            <div className="follow-bar">
-              <p className="ui-label">CHECK &amp; FOLLOW ME</p>
-              <div className="follow-line-wrap" aria-hidden="true">
-                <div className="follow-line" />
-              </div>
-              <div className="social-circles end">
+            <div className="follow-bar-glass glass-panel">
+              <span className="follow-label">CHECK &amp; FOLLOW ME</span>
+              <span className="follow-divider" aria-hidden="true" />
+              <div className="social-circles">
                 {profile.linkedinUrl && (
                   <a
                     href={profile.linkedinUrl}

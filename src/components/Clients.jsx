@@ -1,16 +1,46 @@
 import React from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import SplitText from './SplitText';
 
 export default function Clients({ clients }) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section className="clients-section" id="clients">
       <div className="container">
-        <h2 className="section-heading">Clients</h2>
-        <div className="clients-spacer" aria-hidden="true" />
-        <div className="clients-matrix">
-          {clients.map((client) => (
-            <div className="client-cell" key={client.id} title={client.name}>
-              <img src={client.logo} alt={client.name} loading="lazy" />
-            </div>
+        <div className="section-header-center">
+          <div className="section-kicker-row center">
+            <span className="kicker-line" aria-hidden="true" />
+            <span className="kicker-text">TRUSTED PARTNERSHIPS</span>
+            <span className="kicker-line" aria-hidden="true" />
+          </div>
+          <SplitText
+            text="Clients"
+            as="h2"
+            className="section-display-heading center"
+            gradientLastWord
+          />
+        </div>
+
+        <div className="clients-glass-grid">
+          {clients.map((client, idx) => (
+            <motion.div
+              key={client.id}
+              className="client-glass-card"
+              title={client.name}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.45,
+                delay: (idx % 6) * 0.04,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <div className="client-logo-well">
+                <img src={client.logo} alt={client.name} loading="lazy" />
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>
