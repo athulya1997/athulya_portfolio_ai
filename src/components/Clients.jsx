@@ -11,11 +11,11 @@ export default function Clients({ clients }) {
         <div className="section-header-center">
           <div className="section-kicker-row center">
             <span className="kicker-line" aria-hidden="true" />
-            <span className="kicker-text">TRUSTED PARTNERSHIPS</span>
+            <span className="kicker-text">Clients We've Worked With</span>
             <span className="kicker-line" aria-hidden="true" />
           </div>
           <SplitText
-            text="Clients We've Worked With"
+            text="Clients"
             as="h2"
             className="section-display-heading center"
             gradientLastWord
