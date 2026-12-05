@@ -15,7 +15,7 @@ export default function Clients({ clients }) {
             <span className="kicker-line" aria-hidden="true" />
           </div>
           <SplitText
-            text="Clients"
+            text="Clients We've Worked With"
             as="h2"
             className="section-display-heading center"
             gradientLastWord
