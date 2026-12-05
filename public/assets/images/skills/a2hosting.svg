@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A2 Hosting">
+  <defs>
+    <linearGradient id="a2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16A34A" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="56" height="48" rx="14" fill="#0F172A" />
+  <path d="M12 46 L25 18 L31 18 L24 36 L30 36 L32 42 L21 42 L19 46 Z" fill="#FFFFFF" />
+  <path d="M23 32 L27 23 L29 32 Z" fill="#0F172A" />
+  <path d="M34 25 C34 20.5 38 18 43 18 C48.5 18 52 21 52 25.5 C52 29.5 49 32 43.5 35.5 L39.5 38 L52 38 L52 43 L33.5 43 L33.5 38.5 L41.5 32.8 C45.2 30.2 46.8 28.5 46.8 25.8 C46.8 23.8 45.2 22.6 42.8 22.6 C40.2 22.6 38.8 24 38.5 26 Z" fill="url(#a2Grad)" />
+  <path d="M12 49 H52" stroke="url(#a2Grad)" stroke-width="2.5" stroke-linecap="round" />
+</svg>

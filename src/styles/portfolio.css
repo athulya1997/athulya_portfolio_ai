@@ -27,7 +27,7 @@
   --marquee-fade-color: #080B16;
   --color-white: #FFFFFF;
   --color-lightbox-bg: #101426;
-  --font-display: 'Syne', 'Space Grotesk', sans-serif;
+  --font-display: 'Outfit', 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
   --font-heading: 'Space Grotesk', sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -898,10 +898,10 @@ main,
 .hero-display-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 7.6vw, 6.2rem);
+  font-size: clamp(1.95rem, 7.2vw, 6rem);
   font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   overflow-wrap: break-word;
 }
@@ -1691,16 +1691,20 @@ main,
 
 .skills-bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .skill-dashboard-card {
-  padding: 30px 24px;
+  height: 100%;
+  padding: 26px 16px;
   border-radius: var(--radius-xl);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 22px;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
@@ -1711,8 +1715,8 @@ main,
 
 .skill-ring-wrap {
   position: relative;
-  width: 112px;
-  height: 112px;
+  width: 96px;
+  height: 96px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -1744,11 +1748,11 @@ main,
 
 .skill-ring-icon {
   position: absolute;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.94);
-  padding: 10px;
+  padding: 9px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1769,7 +1773,7 @@ main,
 
 .skill-percent-badge {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 800;
   line-height: 1;
   background: var(--gradient-brand);
@@ -1781,7 +1785,7 @@ main,
 .skill-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 19px;
+  font-size: 16.5px;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -2894,6 +2898,14 @@ main,
 
   .skills-bento-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-dashboard-card {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 24px 20px;
+    gap: 18px;
   }
 
   .clients-glass-grid {

@@ -75,6 +75,10 @@ export const portfolioData = {
     { id: 4, name: 'Python Django', percentage: 96, icon: '/assets/images/skills/python-django.webp' },
     { id: 5, name: 'php Laravel', percentage: 80, icon: '/assets/images/skills/laravel.webp' },
     { id: 6, name: 'Javascript', percentage: 85, icon: '/assets/images/skills/javascript.png' },
+    { id: 7, name: 'Claude', percentage: 90, icon: '/assets/images/skills/claude.svg' },
+    { id: 8, name: 'Shopify', percentage: 85, icon: '/assets/images/skills/shopify.svg' },
+    { id: 9, name: 'Git', percentage: 88, icon: '/assets/images/skills/git.svg' },
+    { id: 10, name: 'A2 Hosting', percentage: 90, icon: '/assets/images/skills/a2hosting.svg' },
   ],
 
   experiences: [
