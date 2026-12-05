@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 /**
  * Word-by-word masked reveal animation for headings and editorial statements.
@@ -14,6 +14,9 @@ export default function SplitText({
   immediate = false,
 }) {
   const prefersReducedMotion = useReducedMotion();
+  const headingRef = useRef(null);
+  const inView = useInView(headingRef, { once: true, amount: 0.05 });
+  const shouldShow = immediate || inView;
   const words = String(text || '').split(/\s+/).filter(Boolean);
 
   if (prefersReducedMotion) {
@@ -32,7 +35,7 @@ export default function SplitText({
   }
 
   return (
-    <Tag className={`split-text ${className}`.trim()}>
+    <Tag ref={headingRef} className={`split-text ${className}`.trim()}>
       {words.map((word, idx) => {
         const isGradient = gradientLastWord && idx === words.length - 1;
         return (
@@ -42,12 +45,7 @@ export default function SplitText({
               <motion.span
                 className={`split-word ${isGradient ? 'text-gradient' : ''}`.trim()}
                 initial={{ y: '115%', opacity: 0 }}
-                {...(immediate
-                  ? { animate: { y: '0%', opacity: 1 } }
-                  : {
-                      whileInView: { y: '0%', opacity: 1 },
-                      viewport: { once: true, amount: 0.4 },
-                    })}
+                animate={shouldShow ? { y: '0%', opacity: 1 } : { y: '115%', opacity: 0 }}
                 transition={{
                   duration: 0.65,
                   delay: delay + idx * stagger,

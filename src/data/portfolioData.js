@@ -19,8 +19,8 @@ export const portfolioData = {
     bannerBg: '/assets/images/bg-hero-banner.jpg',
     bannerFlowerImage: '/assets/images/bioniks-flower.png',
     aboutBg: '/assets/images/bg-about.jpeg',
-    aboutTagline: 'Full Time Freelance',
-    aboutTitle: 'About Me',
+    aboutTagline: 'About Us',
+    aboutTitle: 'About Us',
     aboutParagraphs: [
       'I am a Web Developer who designs, develops, and maintains responsive, user-friendly websites and web applications. I work closely with clients to understand their requirements, transform ideas into functional digital solutions, and provide technical support from project planning through development, deployment, and ongoing maintenance.',
       'Currently working as a Web Developer (PHP & WordPress) at Stellent, Kannur, I am responsible for developing and maintaining dynamic websites using Core PHP and WordPress. My role includes handling server-side operations such as deployment and hosting management on A2 Hosting, Hostbox and Hostinger.',

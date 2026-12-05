@@ -58,7 +58,7 @@ export default function About({ profile, onOpenCv }) {
 
             <SplitText
               text={profile.aboutTitle}
-              as="h2"
+              as="h3"
               className="section-display-heading"
               gradientLastWord
             />
