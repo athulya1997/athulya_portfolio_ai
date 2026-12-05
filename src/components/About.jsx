@@ -89,15 +89,27 @@ export default function About({ profile, onOpenCv }) {
                 <i className="fa-solid fa-bolt" aria-hidden="true" />
               </MagneticButton>
 
-              <MagneticButton
-                as="button"
-                type="button"
-                onClick={onOpenCv}
-                className="btn-gradient-border"
-              >
-                <span>Download CV</span>
-                <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
-              </MagneticButton>
+              {profile.cvUrl ? (
+                <MagneticButton
+                  as="a"
+                  href={profile.cvUrl}
+                  download={profile.cvFileName || 'Athulya-T-CV.pdf'}
+                  className="btn-gradient-border"
+                >
+                  <span>Download CV</span>
+                  <i className="fa-solid fa-file-arrow-down" aria-hidden="true" />
+                </MagneticButton>
+              ) : (
+                <MagneticButton
+                  as="button"
+                  type="button"
+                  onClick={onOpenCv}
+                  className="btn-gradient-border"
+                >
+                  <span>Download CV</span>
+                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                </MagneticButton>
+              )}
             </div>
 
             <div className="about-stats-bento">

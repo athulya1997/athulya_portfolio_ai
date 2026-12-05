@@ -110,10 +110,22 @@ export default function Hero({ profile, onOpenCv }) {
                 <i className="fa-solid fa-paper-plane" aria-hidden="true" />
               </MagneticButton>
 
-              <MagneticButton as="button" type="button" onClick={onOpenCv} className="btn-glass-ghost">
-                <i className="fa-solid fa-file-arrow-down" aria-hidden="true" />
-                <span>Download CV</span>
-              </MagneticButton>
+              {profile.cvUrl ? (
+                <MagneticButton
+                  as="a"
+                  href={profile.cvUrl}
+                  download={profile.cvFileName || 'Athulya-T-CV.pdf'}
+                  className="btn-glass-ghost"
+                >
+                  <i className="fa-solid fa-file-arrow-down" aria-hidden="true" />
+                  <span>Download CV</span>
+                </MagneticButton>
+              ) : (
+                <MagneticButton as="button" type="button" onClick={onOpenCv} className="btn-glass-ghost">
+                  <i className="fa-solid fa-file-arrow-down" aria-hidden="true" />
+                  <span>Download CV</span>
+                </MagneticButton>
+              )}
             </div>
 
             <div className="hero-stats-grid">

@@ -40,6 +40,8 @@ export const portfolioData = {
     githubUrl: 'https://github.com/athulya1997',
     behanceUrl: '',
     footerCopyright: '© 2026 Athulya T. All rights reserved.',
+    cvUrl: '/assets/cv/Athulya-T-CV.pdf',
+    cvFileName: 'Athulya-T-CV.pdf',
   },
 
   navLinks: [

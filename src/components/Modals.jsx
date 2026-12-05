@@ -99,14 +99,25 @@ export function CvModal({ open, profile, skills, experiences, onClose }) {
                 <h2 style={{ marginBottom: 4 }}>{profile.heroName}</h2>
                 <div className="cv-role-tag">{profile.heroTitle}</div>
               </div>
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="btn-primary-glow btn-cv-print"
-              >
-                <i className="fa-solid fa-print" aria-hidden="true" />
-                <span>Print / Save PDF</span>
-              </button>
+              {profile.cvUrl ? (
+                <a
+                  href={profile.cvUrl}
+                  download={profile.cvFileName || 'Athulya-T-CV.pdf'}
+                  className="btn-primary-glow btn-cv-print"
+                >
+                  <i className="fa-solid fa-file-arrow-down" aria-hidden="true" />
+                  <span>Download PDF</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  className="btn-primary-glow btn-cv-print"
+                >
+                  <i className="fa-solid fa-print" aria-hidden="true" />
+                  <span>Print / Save PDF</span>
+                </button>
+              )}
             </div>
 
             <div className="cv-summary-block">
