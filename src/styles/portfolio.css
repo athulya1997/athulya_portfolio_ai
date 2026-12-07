@@ -187,6 +187,7 @@ main[id] {
   0% {
     transform: translate3d(0, 0, 0) scale(1);
   }
+
   100% {
     transform: translate3d(42px, -36px, 0) scale(1.1);
   }
@@ -319,11 +320,9 @@ main,
   border-radius: inherit;
   pointer-events: none;
   opacity: var(--spot-opacity, 0);
-  background: radial-gradient(
-    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(0, 212, 255, 0.14),
-    transparent 65%
-  );
+  background: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(0, 212, 255, 0.14),
+      transparent 65%);
   transition: opacity 0.28s ease;
   z-index: 1;
 }
@@ -500,9 +499,11 @@ main,
   0% {
     box-shadow: 0 0 0 0 rgba(0, 245, 160, 0.7);
   }
+
   70% {
     box-shadow: 0 0 0 9px rgba(0, 245, 160, 0);
   }
+
   100% {
     box-shadow: 0 0 0 0 rgba(0, 245, 160, 0);
   }
@@ -1095,6 +1096,7 @@ main,
   0% {
     border-radius: 44% 56% 52% 48% / 48% 44% 56% 52%;
   }
+
   100% {
     border-radius: 56% 44% 46% 54% / 52% 56% 44% 48%;
   }
@@ -1144,6 +1146,7 @@ main,
   top: 4%;
   left: -4%;
 }
+
 .ft-react i {
   color: #00D4FF;
 }
@@ -1152,6 +1155,7 @@ main,
   top: 14%;
   right: -6%;
 }
+
 .ft-laravel i {
   color: #FF4D4D;
 }
@@ -1160,6 +1164,7 @@ main,
   bottom: 24%;
   left: -8%;
 }
+
 .ft-wp i {
   color: #4169FF;
 }
@@ -1168,6 +1173,7 @@ main,
   top: -3%;
   right: 24%;
 }
+
 .ft-python i {
   color: #8B5CF6;
 }
@@ -1176,6 +1182,7 @@ main,
   bottom: 8%;
   right: -2%;
 }
+
 .ft-js i {
   color: #F7DF1E;
 }
@@ -1208,9 +1215,11 @@ main,
 .code-dots span:nth-child(1) {
   background: #FF5F56;
 }
+
 .code-dots span:nth-child(2) {
   background: #FFBD2E;
 }
+
 .code-dots span:nth-child(3) {
   background: #27C93F;
 }
@@ -1268,6 +1277,7 @@ main,
     transform: translateY(0);
     opacity: 1;
   }
+
   100% {
     transform: translateY(12px);
     opacity: 0;
@@ -2015,15 +2025,19 @@ main,
 .work-bento-slot:nth-child(6n + 1) {
   grid-column: span 7;
 }
+
 .work-bento-slot:nth-child(6n + 2) {
   grid-column: span 5;
 }
+
 .work-bento-slot:nth-child(6n + 3) {
   grid-column: span 5;
 }
+
 .work-bento-slot:nth-child(6n + 4) {
   grid-column: span 7;
 }
+
 .work-bento-slot:nth-child(6n + 5),
 .work-bento-slot:nth-child(6n + 6) {
   grid-column: span 6;
@@ -2071,9 +2085,11 @@ main,
 .chrome-dots span:nth-child(1) {
   background: #FF5F56;
 }
+
 .chrome-dots span:nth-child(2) {
   background: #FFBD2E;
 }
+
 .chrome-dots span:nth-child(3) {
   background: #27C93F;
 }
@@ -2123,12 +2139,10 @@ main,
 .work-gradient-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 11, 22, 0.08) 0%,
-    rgba(8, 11, 22, 0.45) 55%,
-    rgba(8, 11, 22, 0.94) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(8, 11, 22, 0.08) 0%,
+      rgba(8, 11, 22, 0.45) 55%,
+      rgba(8, 11, 22, 0.94) 100%);
   transition: opacity 0.35s ease;
 }
 
@@ -2232,9 +2246,9 @@ main,
 
 .freelance-marquee-track {
   display: flex;
-  gap: 28px;
+  gap: 22px;
   width: max-content;
-  animation: marqueeScroll 28s linear infinite;
+  animation: marqueeScroll 36s linear infinite;
 }
 
 .freelance-marquee-shell:hover .freelance-marquee-track {
@@ -2245,6 +2259,7 @@ main,
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -2253,12 +2268,12 @@ main,
 .marquee-logo-card {
   position: relative;
   flex-shrink: 0;
-  width: 280px;
-  height: 176px;
+  width: 205px;
+  height: 120px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-glass);
   background: var(--marquee-card-bg);
-  padding: 18px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2914,6 +2929,7 @@ main,
 }
 
 @media (max-width: 960px) {
+
   .hero-asymmetric-grid,
   .about-asymmetric-grid,
   .contact-grid-modern {
@@ -3012,8 +3028,8 @@ main,
     gap: 10px;
   }
 
-  .hero-actions-row > *,
-  .about-actions-row > * {
+  .hero-actions-row>*,
+  .about-actions-row>* {
     flex: 1 1 100%;
     justify-content: center;
   }
@@ -3219,8 +3235,9 @@ main,
   }
 
   .marquee-logo-card {
-    width: 220px;
-    height: 144px;
+    width: 168px;
+    height: 100px;
+    padding: 10px;
   }
 
   .header-logo img {
@@ -3269,6 +3286,7 @@ main,
 }
 
 @media print {
+
   .ambient-bg,
   .custom-cursor-layer,
   .site-header,

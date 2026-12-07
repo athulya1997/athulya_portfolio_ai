@@ -5,7 +5,7 @@ import TiltCard from './TiltCard';
 
 export default function FreelanceWork({ carouselItems, showcaseItems, onSelectWork }) {
   const prefersReducedMotion = useReducedMotion();
-  const marqueeTrack = [...carouselItems, ...carouselItems];
+  const marqueeTrack = [...carouselItems, ...carouselItems, ...carouselItems, ...carouselItems];
 
   return (
     <section className="freelance-section" id="freelance">
