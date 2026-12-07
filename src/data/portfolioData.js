@@ -116,10 +116,10 @@ export const portfolioData = {
   ],
 
   freelanceCarousel: [
-    { id: 1, title: 'Brainsil', image: '/assets/images/freelance/carousel-1.png' },
+    { id: 1, title: 'Brainsil', image: '/assets/images/freelance/carousel-1.png', darkBgWhite: true },
     { id: 2, title: 'Funzup', image: '/assets/images/freelance/carousel-2.png', darkBgWhite: true },
-    { id: 3, title: 'Learnfluence', image: '/assets/images/freelance/carousel-3.png' },
-    { id: 4, title: 'Salesjar', image: '/assets/images/freelance/carousel-4.png' },
+    { id: 3, title: 'Learnfluence', image: '/assets/images/freelance/carousel-3.png', darkBgWhite: true },
+    { id: 4, title: 'Salesjar', image: '/assets/images/freelance/carousel-4.png', darkBgWhite: true },
   ],
 
   freelanceShowcase: [
