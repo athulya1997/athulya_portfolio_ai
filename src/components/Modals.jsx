@@ -46,7 +46,19 @@ export function LightboxModal({ work, onClose }) {
             />
             <div className="lightbox-footer">
               <h3>{work.title}</h3>
-              <span className="lightbox-badge">Preview</span>
+              {work.url ? (
+                <a
+                  href={work.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="lightbox-badge lightbox-badge--link"
+                >
+                  <span>Preview</span>
+                  <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                </a>
+              ) : (
+                <span className="lightbox-badge">Preview</span>
+              )}
             </div>
           </motion.div>
         </motion.div>

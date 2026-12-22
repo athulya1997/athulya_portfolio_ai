@@ -2805,6 +2805,26 @@ main,
   color: var(--accent-cyan);
 }
 
+.lightbox-badge--link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.lightbox-badge--link:hover,
+.lightbox-badge--link:focus-visible {
+  background: rgba(65, 105, 255, 0.3);
+  border-color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
+
+.lightbox-badge--link i {
+  font-size: 10px;
+}
+
 .cv-modal-header {
   display: flex;
   align-items: center;
