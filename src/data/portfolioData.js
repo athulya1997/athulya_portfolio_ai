@@ -110,9 +110,9 @@ export const portfolioData = {
     { id: 16, title: 'Neo Care', image: '/assets/images/works/neo-care.jpg' },
     { id: 17, title: 'Sreechand Hospital', image: '/assets/images/works/sreechand-hospital.jpg' },
     { id: 18, title: 'E-dukaan', image: '/assets/images/works/e-dukaan.jpg' },
-    { id: 19, title: 'Bluefox Systems', image: '/assets/images/works/bluefox-systems.jpg' },
-    { id: 20, title: 'Idezign Furniture', image: '/assets/images/works/idezign-furniture.jpg' },
-    { id: 21, title: 'Galaxy Hypermarket', image: '/assets/images/works/galaxy-hypermarket.jpg' },
+    { id: 19, title: 'Bluefox Systems', image: '/assets/images/works/bluefox-systems.jpg', url: 'https://bluefoxsystems.net/' },
+    { id: 20, title: 'Idezign Furniture', image: '/assets/images/works/idezign-furniture.jpg', url: 'https://idezignfurniture.com/' },
+    { id: 21, title: 'Galaxy Hypermarket', image: '/assets/images/works/galaxy-hypermarket.jpg', url: 'https://galaxyhypermarket.com/' },
   ],
 
   freelanceCarousel: [
